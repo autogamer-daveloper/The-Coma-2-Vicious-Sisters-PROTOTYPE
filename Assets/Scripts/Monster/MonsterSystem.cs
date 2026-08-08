@@ -55,17 +55,17 @@ public class MonsterSystem : MonoBehaviour
     IEnumerator Teleportation(Transform tp)
     {
         yield return new WaitForSeconds(0.5f);
-        _monster.SetActive(false);
+        if(_monster != null) { _monster.SetActive(false); }
         yield return new WaitForSeconds(delay);
-        _monster.transform.position = tp.position;
-        _monster.SetActive(true);
+        if(_monster != null) { _monster.transform.position = tp.position; }
+        if(_monster != null) { _monster.SetActive(true); }
     }
 
     internal void TriggerState(bool status) { isActiveTrigger = status; }
 
     internal void DestroyMonster()
     {
-        _monster.SetActive(false);
+        if(_monster != null) { _monster.SetActive(false); }
         Destroy(_monster);
         _isChasingYou = false;
     }
